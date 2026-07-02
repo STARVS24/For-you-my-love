@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💙✨</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:linear-gradient(135deg,#06142e,#0f3b73,#2d6cdf);
+    color:white;
+    padding:20px;
+}
+
+.card{
+    width:100%;
+    max-width:420px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.35);
+}
+
+h1{
+    margin-bottom:10px;
+}
+
+small{
+    opacity:.8;
+}
+
+#text{
+    margin:25px 0;
+    min-height:120px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.15rem;
+    line-height:1.6;
+    transition:.3s;
+}
+
+button{
+    padding:14px 28px;
+    border:none;
+    border-radius:30px;
+    background:#7bb6ff;
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+    transition:.25s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+button:active{
+    transform:scale(.95);
+}
+/* Floating Blue Hearts */
+.hearts{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:-1;
+}
+
+.heart{
+    position:absolute;
+    bottom:-40px;
+    color:#7ec8ff;
+    font-size:22px;
+    opacity:.7;
+    animation:floatHeart linear infinite;
+}
+
+@keyframes floatHeart{
+    0%{
+        transform:translateY(0) scale(.8);
+        opacity:0;
+    }
+
+    10%{
+        opacity:.8;
+    }
+
+    100%{
+        transform:translateY(-120vh) translateX(40px) scale(1.4);
+        opacity:0;
+    }
+}
+</style>
+
+</head>
+
+<body>
+    
+<div class="hearts" id="hearts"></div>
+
+<div class="card">
+
+<h1>Hey there my Shifa🤧</h1>
+
+<small>I made something for youuuuu tap the button whenever you need a smile.</small>
+
+<div id="text">
+Ready? 💙
+</div>
+
+<button onclick="showCompliment()">
+Another One ✨
+</button>
+
+</div>
+
+<script>
+
+const compliments = [
+
+"Your Highness,yk what you make every conversation worth waiting for🤍😭.",
+
+"And yk you're my favorite notification...🤫",
+
+"Your Highness, yk you're becoming my favourite distraction 🤧.",
+
+"Distance is annoying, but somehow you still make my day...by just talking, what black magic you did to me, your highness",
+
+"You're dangerously good at making me look at my phone and blush😭",
+
+"If I had a crown, I'd lend it to you... although I think it already knows who its owner is🫵🏻",
+
+"You make 'just one more message' turn into hours of talking🤧 which always makes me happy",
+
+"I don't know what kind of magic you have, but it's definitely working👀😭.",
+
+"Careful, Your Highness... you're getting way too comfortable living rent-free in my head😏",
+
+"Is it even legal to be this adorable🤧🤧?",
+
+"Stop being so adorable... actually, don't stop please 😆",
+
+];
+
+let remaining = [...compliments];
+
+function typeText(text){
+
+    const element = document.getElementById("text");
+
+    element.textContent = "";
+
+    let i = 0;
+
+    const timer = setInterval(()=>{
+
+        element.textContent += text.charAt(i);
+
+        i++;
+
+        if(i >= text.length){
+
+            clearInterval(timer);
+
+        }
+
+    },25);
+
+}
+
+function showCompliment(){
+
+    if(remaining.length === 0){
+
+        remaining = [...compliments];
+
+    }
+
+    const random = Math.floor(Math.random()*remaining.length);
+
+    const compliment = remaining.splice(random,1)[0];
+
+    typeText(compliment);
+
+}
+
+const heartsContainer = document.getElementById("hearts");
+
+function createHeart(){
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = "💙";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize = (18 + Math.random() * 18) + "px";
+
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    heartsContainer.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    },10000);
+
+}
+
+setInterval(createHeart,400);
+
+</script>
+
+</body>
+</html>
